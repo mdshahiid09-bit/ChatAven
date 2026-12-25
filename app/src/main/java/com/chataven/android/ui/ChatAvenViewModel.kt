@@ -19,8 +19,6 @@ import com.chataven.android.data.local.McpServerDao
 import com.chataven.android.data.local.McpServerEntity
 import com.chataven.android.data.local.PreferencesRepository
 import com.chataven.android.data.local.UserPrefs
-import com.chataven.android.data.remote.BridgeEvent
-import com.chataven.android.data.remote.BridgeWebSocketClient
 import com.chataven.android.data.remote.GitHubApiClient
 import com.chataven.android.data.remote.ImageGenerationClient
 import com.chataven.android.domain.AgyModel
@@ -30,6 +28,7 @@ import com.chataven.android.domain.EffortLevel
 import com.chataven.android.domain.GitHubRepo
 import com.chataven.android.domain.PermissionMode
 import com.chataven.android.runtime.BootstrapProgress
+import com.chataven.android.runtime.NativeRuntimeEvent
 import com.chataven.android.runtime.ProotRuntimeManager
 import com.chataven.android.service.ChatAvenForegroundService
 import com.chataven.android.service.CloudBuildWorker
@@ -68,7 +67,6 @@ class ChatAvenViewModel @Inject constructor(
     private val chatDao: ChatDao,
     private val cloudBuildDao: CloudBuildDao,
     private val mcpDao: McpServerDao,
-    private val bridgeClient: BridgeWebSocketClient,
     private val gitHubApi: GitHubApiClient,
     private val imageClient: ImageGenerationClient,
     private val runtimeManager: ProotRuntimeManager,
@@ -83,7 +81,7 @@ class ChatAvenViewModel @Inject constructor(
     val isOnline: StateFlow<Boolean> = networkMonitor.isOnline
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
-    val bridgeConnected: StateFlow<Boolean> = bridgeClient.connected
+    val bridgeConnected: StateFlow<Boolean> = MutableStateFlow(true)
     val bootstrapProgress: StateFlow<BootstrapProgress> = runtimeManager.bootstrap
 
     val recentSessions: StateFlow<List<ChatSessionEntity>> = chatDao.observeRecentSessions(8)
@@ -144,10 +142,9 @@ class ChatAvenViewModel @Inject constructor(
 
     init {
         seedBuiltInMcpServers()
-        collectBridgeEvents()
+        collectNativeEvents()
         resumeTrackedCloudBuilds()
         if (tokenStore.isGoogleAuthenticated) {
-            startBridgeService()
             refreshAccountModels()
             refreshUsage()
         }
@@ -190,40 +187,42 @@ class ChatAvenViewModel @Inject constructor(
         }
     }
 
-    private fun collectBridgeEvents() {
+    private fun collectNativeEvents() {
         viewModelScope.launch {
-            bridgeClient.events.collect { ev ->
+            runtimeManager.events.collect { ev ->
                 when (ev) {
-                    is BridgeEvent.ChatToken -> {
+                    is NativeRuntimeEvent.ChatToken -> {
                         if (ev.turnId == _activeTurnId.value) {
                             assistantBuffer.append(ev.text)
                             persistStreamingAssistant(stopped = false)
                         }
                     }
-                    is BridgeEvent.ChatTrace -> {
+                    is NativeRuntimeEvent.ChatTrace -> {
                         if (ev.turnId == _activeTurnId.value) {
                             traceBuffer.append(ev.text)
                             persistStreamingAssistant(stopped = false)
                         }
                     }
-                    is BridgeEvent.ChatDone -> {
+                    is NativeRuntimeEvent.ChatDone -> {
                         if (ev.turnId == _activeTurnId.value) {
                             persistStreamingAssistant(stopped = ev.stopped)
                             _activeTurnId.value = null
                             activeAssistantMsgId = null
                         }
                     }
-                    is BridgeEvent.ChatError -> {
+                    is NativeRuntimeEvent.ChatError -> {
                         if (ev.turnId == _activeTurnId.value) {
+                            assistantBuffer.append(ev.error)
+                            persistStreamingAssistant(stopped = false)
                             _activeTurnId.value = null
                             activeAssistantMsgId = null
                             showToast(ev.error)
                         }
                     }
-                    is BridgeEvent.PtyOutput -> {
+                    is NativeRuntimeEvent.PtyOutput -> {
                         _terminalOutput.value = (_terminalOutput.value + ev.data).takeLast(32_000)
                     }
-                    is BridgeEvent.PtyExit -> {
+                    is NativeRuntimeEvent.PtyExit -> {
                         _terminalOutput.value += "\n[process exited ${ev.exitCode}]\n"
                     }
                 }
@@ -257,28 +256,25 @@ class ChatAvenViewModel @Inject constructor(
 
     fun launchGoogleBrowserAuth(onOpenUrl: (String) -> Unit) {
         _authState.value = _authState.value.copy(showConfirmDialog = false)
-        startBridgeService()
         viewModelScope.launch {
-            bridgeClient.startGoogleOAuth()
+            runtimeManager.startDirectGoogleAuth()
                 .onSuccess { url ->
                     _authState.value = _authState.value.copy(awaitingCode = true, authUrl = url)
                     onOpenUrl(url)
                 }
                 .onFailure { err ->
                     _authState.value = _authState.value.copy(awaitingCode = true)
-                    showToast(err.message ?: "Could not reach local agy CLI.")
+                    showToast(err.message ?: "Could not open Google sign-in.")
                 }
         }
     }
 
     fun verifyAuthorizeCode(code: String) {
-        if (code.isBlank()) { showToast("Enter your Authorize code first."); return }
+        if (code.isBlank()) { showToast("Enter your Authorize code or API key first."); return }
         _authState.value = _authState.value.copy(isVerifying = true)
         viewModelScope.launch {
-            bridgeClient.verifyAuthorizeCode(code)
+            runtimeManager.verifyAuthorizeCodeDirect(code)
                 .onSuccess {
-                    tokenStore.isGoogleAuthenticated = true
-                    if (tokenStore.googleAccountName.isBlank()) tokenStore.googleAccountName = "Connected Account"
                     _authState.value = _authState.value.copy(
                         isAuthenticated = true,
                         awaitingCode = false,
@@ -306,7 +302,6 @@ class ChatAvenViewModel @Inject constructor(
         runCatching {
             ContextCompat.startForegroundService(context, Intent(context, ChatAvenForegroundService::class.java))
         }
-        bridgeClient.connect()
     }
 
     fun refreshAccountModels() {
@@ -315,7 +310,7 @@ class ChatAvenViewModel @Inject constructor(
                 val cached = json.decodeFromString<List<AgyModel>>(prefs.value.cachedModelsJson)
                 if (cached.isNotEmpty()) _models.value = cached
             }
-            bridgeClient.fetchAccountModels().onSuccess { live ->
+            runtimeManager.fetchLiveModels().onSuccess { live ->
                 if (live.isNotEmpty()) {
                     _models.value = live
                     prefsRepo.setCachedModelsJson(json.encodeToString(live))
@@ -329,7 +324,7 @@ class ChatAvenViewModel @Inject constructor(
 
     fun selectModel(model: AgyModel) { viewModelScope.launch { prefsRepo.setSelectedModel(model.id, model.displayName) } }
     fun selectEffort(level: EffortLevel) { viewModelScope.launch { prefsRepo.setEffort(level) } }
-    fun refreshUsage() { viewModelScope.launch { bridgeClient.fetchUsage().onSuccess { _usage.value = it } } }
+    fun refreshUsage() { viewModelScope.launch { runtimeManager.fetchUsageSummary().onSuccess { _usage.value = it } } }
 
     fun updateComposerDraft(text: String) { _composerDraft.value = text }
     fun addAttachment(uri: Uri) { _attachedUris.value = _attachedUris.value + uri }
@@ -401,17 +396,11 @@ class ChatAvenViewModel @Inject constructor(
             assistantBuffer.clear()
             traceBuffer.clear()
 
-            val sent = bridgeClient.sendChat(turnId, prompt, prefs.value.selectedModelId, prefs.value.effortLevel)
-            if (!sent) {
-                _activeTurnId.value = null
-                activeAssistantMsgId = null
-                showToast("Bridge disconnected. Reconnecting...")
-                bridgeClient.connect()
-            }
+            runtimeManager.startDirectChatTurn(turnId, prompt, prefs.value.selectedModelId, prefs.value.effortLevel)
         }
     }
 
-    fun stopActiveGeneration() { _activeTurnId.value?.let { bridgeClient.stopChat(it) } }
+    fun stopActiveGeneration() { _activeTurnId.value?.let { runtimeManager.stopActiveChatTurn(it) } }
     fun beginEditUserMessage(message: ChatMessageEntity) { if (message.role == "user") _composerDraft.value = message.content }
 
     fun saveGeneratedImageToGallery(uriString: String) {
@@ -506,8 +495,8 @@ class ChatAvenViewModel @Inject constructor(
         }
     }
 
-    fun startTerminalSession() { startBridgeService(); bridgeClient.startPty("main") }
-    fun sendTerminalInput(data: String) { bridgeClient.sendPtyInput(data, "main") }
+    fun startTerminalSession() { runtimeManager.startNativeShell() }
+    fun sendTerminalInput(data: String) { runtimeManager.writeNativeShellInput(data) }
     fun toggleMcpServer(id: String, enabled: Boolean) { viewModelScope.launch { mcpDao.setEnabled(id, enabled) } }
 
     fun addCustomMcpServer(name: String, transport: String, endpoint: String) {
@@ -519,7 +508,7 @@ class ChatAvenViewModel @Inject constructor(
 
     fun setPermissionMode(mode: PermissionMode) { viewModelScope.launch { prefsRepo.setPermissionMode(mode) } }
     fun setThemeMode(mode: AppThemeMode) { viewModelScope.launch { prefsRepo.setThemeMode(mode) } }
-    fun saveImageApiKey(key: String) { tokenStore.imageApiKey = key.trim(); showToast("Image API key saved securely.") }
+    fun saveImageApiKey(key: String) { tokenStore.imageApiKey = key.trim(); showToast("API key saved securely.") }
     fun hasImageApiKey(): Boolean = tokenStore.imageApiKey != null
     fun isProotBundled(): Boolean = runtimeManager.isProotBundled()
 }

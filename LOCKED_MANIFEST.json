@@ -106,7 +106,7 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/runtime/ProotRuntimeManager.kt",
-          "sha256": "6bbcb840888c096b3b401fad9c1ccb478f03cd1f3bc19c308dcd01fbe8ae3cfb"
+          "sha256": "09e87f8c3c66979a92511bc21798bc2675fc0c92382ac8886259db7aba9bacbb"
         }
       ]
     },
@@ -129,7 +129,7 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/service/ChatAvenForegroundService.kt",
-          "sha256": "2ae4cef58fe26e67b38d4b029a5950a183bad626173d571ae8e7656cba2c74fe"
+          "sha256": "b138454c1d249b72ca24313d5507f357e338270c309ea73a825f6e4813b530eb"
         },
         {
           "path": "app/src/main/java/com/chataven/android/service/CloudBuildWorker.kt",
@@ -148,7 +148,7 @@
       "files": [
         {
           "path": "app/src/main/java/com/chataven/android/ui/theme/NebulaSynthTheme.kt",
-          "sha256": "eb231f35d2fc7891853bd1e99e5e059ac34964701d16934430b3192e57674776"
+          "sha256": "2f7836d736190def4b834f8572776cbc06486fe6739f1315cb10e9069c6d9796"
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/icons/ChatAvenIcons.kt",
@@ -183,7 +183,7 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/ChatAvenViewModel.kt",
-          "sha256": "1b5c6bfffc4fffa8f6f4aaa3664172e68042b387320d9c7c5239876ea25ad455"
+          "sha256": "3a66315c4b62ee71301762503279781607e525cfa71404804a9902883f8656d1"
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/screens/OnboardingScreen.kt",
@@ -191,7 +191,7 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/screens/HomeAndChatScreen.kt",
-          "sha256": "1b7edde2e39a000c96a9502c5814ce88c864ee6f96ba1597653330a7aeeb0590"
+          "sha256": "e83ab09ec5a217b801d9582c4b049265db0bba200908bfe7a70dcab068c5ad58"
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/screens/DedicatedScreens.kt",
@@ -199,7 +199,7 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/sheets/ChatAvenSheets.kt",
-          "sha256": "0a3eecba76522c30bbb949e8f49d511a8c0fb460f95ad450708a303eab556785"
+          "sha256": "36020333b4c366abfd668768b890afa0e50494f18b32bb424a874cafb3b8f0bb"
         }
       ]
     },

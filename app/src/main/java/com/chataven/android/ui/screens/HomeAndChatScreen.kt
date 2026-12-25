@@ -414,8 +414,8 @@ fun HomeAndChatScreen(
                     }
                 }
 
-                // Offline / Disconnected status bar
-                if (!isOnline || !bridgeConnected) {
+                // Offline status bar (no local server required)
+                if (!isOnline) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -428,17 +428,11 @@ fun HomeAndChatScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (!isOnline) "Internet disconnected. Cloud builds and chat paused."
-                            else "Local agy bridge disconnected.",
+                            text = "Internet disconnected. Cloud builds and chat paused.",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
                         )
-                        if (isOnline && !bridgeConnected) {
-                            TextButton(onClick = { viewModel.startBridgeService() }) {
-                                Text("Reconnect")
-                            }
-                        }
                     }
                 }
 
@@ -457,7 +451,7 @@ fun HomeAndChatScreen(
                         Text("What are we building?", style = MaterialTheme.typography.headlineSmall)
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            "Connected to local agy CLI and GitHub Actions Cloud Builder.",
+                            "Native Linux PRoot workspace and GitHub Actions Cloud Builder ready.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -809,7 +803,7 @@ private fun PreAuthScreen(
                 ChatAvenRibbonMark(width = 74.dp, height = 46.dp, strokeWidthDp = 6.dp)
                 Text("Sign in to ChatAven", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "Authenticate with Google via your local agy CLI to unlock your live account models, workspace, and cloud builds.",
+                    "Sign in with Google to unlock your live models, native Linux workspace, and GitHub Cloud APK builds.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -835,7 +829,7 @@ private fun PreAuthScreen(
                     OutlinedTextField(
                         value = codeInput,
                         onValueChange = { codeInput = it },
-                        label = { Text("Paste Authorize code") },
+                        label = { Text("Paste Authorize code or API key") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(13.dp)
@@ -868,7 +862,7 @@ private fun PreAuthScreen(
             onDismissRequest = onDismissConfirm,
             title = { Text("Continue with Google") },
             text = {
-                Text("ChatAven will open Google Sign-In in Chrome Custom Tabs. Copy the Authorize code shown after sign-in, return here, and paste it to verify with your local agy CLI.")
+                Text("ChatAven will open Google in Chrome Custom Tabs. Copy your Authorize code or Gemini API key, return here, and paste it to verify directly.")
             },
             confirmButton = {
                 Button(onClick = onConfirmLaunchBrowser) { Text("Open Browser") }

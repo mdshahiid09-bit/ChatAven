@@ -112,7 +112,7 @@ fun ModelPickerBottomSheet(
             }
             if (models.isEmpty()) {
                 Text(
-                    "Connect local agy CLI to load live models for your account.",
+                    "Sign in with Google or add your API key to load live models.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

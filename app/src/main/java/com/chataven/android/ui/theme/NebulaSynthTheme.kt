@@ -4,11 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -20,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.chataven.android.domain.AppThemeMode
 
-// 10 · Nebula Synth Tokens
+// 10 Nebula Synth Tokens
 object NebulaColors {
     val VelvetVoid = Color(0xFF080510)
     val NebulaGlass = Color(0xFF181228)
@@ -120,9 +122,12 @@ fun ChatAvenTheme(
     val scheme = if (themeMode == AppThemeMode.DARK) NebulaDarkScheme else NebulaLightScheme
     MaterialTheme(
         colorScheme = scheme,
-        typography = ChatAvenTypography,
-        content = content
-    )
+        typography = ChatAvenTypography
+    ) {
+        CompositionLocalProvider(LocalContentColor provides scheme.onBackground) {
+            content()
+        }
+    }
 }
 
 @Composable
@@ -132,42 +137,45 @@ fun NebulaBackdrop(
     content: @Composable BoxScope.() -> Unit
 ) {
     val bgColor = MaterialTheme.colorScheme.background
+    val contentColor = MaterialTheme.colorScheme.onBackground
     val isDark = themeMode == AppThemeMode.DARK
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(bgColor)
-            .drawBehind {
-                if (isDark) {
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(Color(0x4A7C3AED), Color.Transparent),
-                            center = Offset(size.width * 0.2f, size.height * 0.92f),
-                            radius = size.maxDimension * 0.65f
-                        ),
-                        radius = size.maxDimension * 0.65f,
-                        center = Offset(size.width * 0.2f, size.height * 0.92f)
-                    )
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(Color(0x33EC4899), Color.Transparent),
-                            center = Offset(size.width * 0.88f, size.height * 0.12f),
-                            radius = size.maxDimension * 0.55f
-                        ),
-                        radius = size.maxDimension * 0.55f,
-                        center = Offset(size.width * 0.88f, size.height * 0.12f)
-                    )
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(Color(0x1E38BDF8), Color.Transparent),
-                            center = Offset(size.width * 0.5f, size.height * 0.45f),
-                            radius = size.maxDimension * 0.48f
-                        ),
-                        radius = size.maxDimension * 0.48f,
-                        center = Offset(size.width * 0.5f, size.height * 0.45f)
-                    )
-                }
-            },
-        content = content
-    )
+    CompositionLocalProvider(LocalContentColor provides contentColor) {
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .background(bgColor)
+                .drawBehind {
+                    if (isDark) {
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(Color(0x4A7C3AED), Color.Transparent),
+                                center = Offset(size.width * 0.2f, size.height * 0.92f),
+                                radius = size.maxDimension * 0.65f
+                            ),
+                            radius = size.maxDimension * 0.65f,
+                            center = Offset(size.width * 0.2f, size.height * 0.92f)
+                        )
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(Color(0x33EC4899), Color.Transparent),
+                                center = Offset(size.width * 0.88f, size.height * 0.12f),
+                                radius = size.maxDimension * 0.55f
+                            ),
+                            radius = size.maxDimension * 0.55f,
+                            center = Offset(size.width * 0.88f, size.height * 0.12f)
+                        )
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(Color(0x1E38BDF8), Color.Transparent),
+                                center = Offset(size.width * 0.5f, size.height * 0.45f),
+                                radius = size.maxDimension * 0.48f
+                            ),
+                            radius = size.maxDimension * 0.48f,
+                            center = Offset(size.width * 0.5f, size.height * 0.45f)
+                        )
+                    }
+                },
+            content = content
+        )
+    }
 }

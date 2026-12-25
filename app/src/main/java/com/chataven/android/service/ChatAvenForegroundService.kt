@@ -9,7 +9,6 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import com.chataven.android.MainActivity
 import com.chataven.android.R
-import com.chataven.android.data.remote.BridgeWebSocketClient
 import com.chataven.android.runtime.ProotRuntimeManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -18,11 +17,10 @@ import javax.inject.Inject
 class ChatAvenForegroundService : Service() {
 
     @Inject lateinit var runtimeManager: ProotRuntimeManager
-    @Inject lateinit var bridgeClient: BridgeWebSocketClient
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
-            runtimeManager.stopLocalBridge()
+            runtimeManager.stopNativeShell()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
             return START_NOT_STICKY
@@ -40,7 +38,7 @@ class ChatAvenForegroundService : Service() {
         val notification = NotificationCompat.Builder(this, NotificationChannels.CHANNEL_RUNTIME)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentTitle("ChatAven Runtime Active")
-            .setContentText("WebSocket bridge and background tasks running")
+            .setContentText("Background cloud builds and workspace tasks running")
             .setOngoing(true)
             .setContentIntent(openIntent)
             .addAction(0, "Stop", stopIntent)
@@ -52,15 +50,13 @@ class ChatAvenForegroundService : Service() {
             startForeground(NOTIF_ID, notification)
         }
 
-        runtimeManager.startLocalBridgeIfAvailable()
-        bridgeClient.connect()
         return START_STICKY
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
-        const val ACTION_STOP = "com.chataven.android.ACTION_STOP_BRIDGE"
+        const val ACTION_STOP = "com.chataven.android.ACTION_STOP_RUNTIME"
         private const val NOTIF_ID = 4101
     }
 }
