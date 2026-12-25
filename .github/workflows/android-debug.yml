@@ -1,0 +1,57 @@
+name: Android Debug APK
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Zero-Emoji Policy
+        run: python3 scripts/verify_no_emojis.py
+
+      - name: Verify Locked Manifest Integrity
+        env:
+          CHATAVEN_UNLOCK_CONTEXT: "${{ github.event.head_commit.message }} ${{ github.event.pull_request.title }}"
+        run: python3 scripts/verify_lock_manifest.py
+
+      - name: Verify Local Bridge Syntax
+        run: node --check app/src/main/assets/chataven_agy_bridge.mjs
+
+      - name: Bundle ARM64 libproot.so for Built-In Linux Engine
+        run: bash scripts/fetch_proot_arm64.sh
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle (Fast Cached Build)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+          cache-read-only: false
+
+      - name: Run Unit Tests & Assemble Debug APK
+        run: gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Upload ChatAven Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChatAven-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14

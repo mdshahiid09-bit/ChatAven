@@ -1,0 +1,3 @@
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.chataven.android.data.remote.** { *; }
+-keep class com.chataven.android.data.local.** { *; }

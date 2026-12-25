@@ -1,0 +1,234 @@
+{
+  "project": "ChatAven",
+  "package": "com.chataven.android",
+  "design_system": "10 Nebula Synth",
+  "unlock_syntax": "[unlock:<zone_id>]",
+  "zones": [
+    {
+      "zone_id": "architecture_core",
+      "status": "PASS_LOCKED",
+      "description": "Core Gradle build config, Manifest, Room DB, EncryptedTokenStore, SecretMasker, NetworkMonitor, DI",
+      "files": [
+        {
+          "path": "settings.gradle.kts",
+          "sha256": "ba1c44b02f3431cc58a129c5316dfefbc39fa9ffedf132a7d23da39939d0848e"
+        },
+        {
+          "path": "build.gradle.kts",
+          "sha256": "b413fed916a0e837063ef40c402f51d48e846fbe69d119f9e39a902502addd59"
+        },
+        {
+          "path": "gradle.properties",
+          "sha256": "93b8adb0d41081b12b303fa979abc7c4113154bf5e45c69457cd8b8718426847"
+        },
+        {
+          "path": "gradle/libs.versions.toml",
+          "sha256": "6fde37f54be8cc268130fdeb86a3b178eddcc75c86fbef5e975867da11fcaf5f"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.properties",
+          "sha256": "d7010368a34c1c06df2bae1a85d8b24c39b2499c74ac892fc7e66d005dbd7b8a"
+        },
+        {
+          "path": "app/build.gradle.kts",
+          "sha256": "729e34c8d0c10c57dacf9d8245c5959378f68f58bf4e531ad3115dc3b425f196"
+        },
+        {
+          "path": "app/proguard-rules.pro",
+          "sha256": "aaaa3dd02fbcc61b6535668ec9af4cbcbbf50716feaa212987d69f9904e5d7dc"
+        },
+        {
+          "path": "app/src/main/AndroidManifest.xml",
+          "sha256": "e7c0ea11842ae2f04691e83ed053a2602f422014acfcc8918fb55bb6add328f8"
+        },
+        {
+          "path": "app/src/main/res/xml/network_security_config.xml",
+          "sha256": "61261f25af3f5d0bdfeff021f1bd3e94b1b4f380be9e6f47d9e19cfebc467943"
+        },
+        {
+          "path": "app/src/main/res/xml/file_paths.xml",
+          "sha256": "b6625333dd66a000e2579f9afa55b7743d8db151d97a01f2ef51c31d765726b0"
+        },
+        {
+          "path": "app/src/main/res/values/strings.xml",
+          "sha256": "3065da1dee15dfa04c4e32aa27996aefe96385f6f53bf1ce216e1989e94fb636"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ChatAvenApplication.kt",
+          "sha256": "8e0a88143d3454b7634080abb0c7af88a2e1fc5e32051576680e68166c9fe389"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/di/AppModule.kt",
+          "sha256": "df9123687988c5f15f4519394d380c2123776f2b53e26e3b92051a9603b575e8"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/domain/Models.kt",
+          "sha256": "30ab2415a149a1817e06f3b24132f1ac08bf2f33aadfee4ec13c092bb307d9fb"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/core/NetworkMonitor.kt",
+          "sha256": "8900bc4aa79060f6e702f06312c37e932fa8d0c88df9d355f47cb10f616dc0c6"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/core/SecretMasker.kt",
+          "sha256": "6d94e4003c8ecf38726089695f34f87c54ba348fd89416501f9fb8cd73656dac"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/data/local/ChatAvenDatabase.kt",
+          "sha256": "e7f7e0f70de03fa17296485615e6b0ba73b7106c93534be2ce91fbaa754ad86a"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/data/local/EncryptedTokenStore.kt",
+          "sha256": "256545113072206f100360a7d897dabc75c86aca3f5d4d6e745317f38cef21c7"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/data/local/PreferencesRepository.kt",
+          "sha256": "97e659f662690ac7f5f204392c67c3dbb3235e2cb6952b31b0b1fdd0c7b3d4f0"
+        },
+        {
+          "path": "app/src/test/java/com/chataven/android/SecretMaskerTest.kt",
+          "sha256": "c5e3ebad8cc17c5ccb8c252a591e53dd032a99bf487cc45dc3ecf5f2d7c53599"
+        }
+      ]
+    },
+    {
+      "zone_id": "auth_and_bridge",
+      "status": "PASS_LOCKED",
+      "description": "Local loopback 127.0.0.1:18797 agy CLI WebSocket bridge and ARM64 PRoot runtime manager",
+      "files": [
+        {
+          "path": "app/src/main/assets/chataven_agy_bridge.mjs",
+          "sha256": "edbdd1a3e8c90f8eb39e706aa3ab37637ba7b646f58a9c8d494608417d6460a7"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/data/remote/BridgeWebSocketClient.kt",
+          "sha256": "124918d686f4a4bb577f2731db39c70c2a4f47078be4bdffd0b2f1d60db94ec7"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/runtime/ProotRuntimeManager.kt",
+          "sha256": "6bbcb840888c096b3b401fad9c1ccb478f03cd1f3bc19c308dcd01fbe8ae3cfb"
+        }
+      ]
+    },
+    {
+      "zone_id": "cloud_build_and_services",
+      "status": "PASS_LOCKED",
+      "description": "Persistent background GitHub Actions Cloud Builder, WorkManager, Foreground Service, Image Generation",
+      "files": [
+        {
+          "path": "app/src/main/java/com/chataven/android/data/remote/GitHubApiClient.kt",
+          "sha256": "ce9308f51324869f38bdcc613d0f145e5b7a854d97e671f5da01ee8ec6c6aa61"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/data/remote/ImageGenerationClient.kt",
+          "sha256": "0623c87f84930f74003db04c9c9d207baaa680d201ed6e46fed13ed6a4bc679d"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/service/NotificationChannels.kt",
+          "sha256": "8aaefd1b50506e568f24d52405b3874c037159dfe40a10a0004159d2e3dad0de"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/service/ChatAvenForegroundService.kt",
+          "sha256": "2ae4cef58fe26e67b38d4b029a5950a183bad626173d571ae8e7656cba2c74fe"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/service/CloudBuildWorker.kt",
+          "sha256": "505d639f463d03873b694b824f2e1ebf457a838ca01593866630ec8566e4b01b"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/service/NotificationActionReceiver.kt",
+          "sha256": "bbb4ecbec1f27907ba319f2d39437ba4ce715ccaa9f975c9b2db9fc1084dcc97"
+        }
+      ]
+    },
+    {
+      "zone_id": "ui_design_and_icons",
+      "status": "PASS_LOCKED",
+      "description": "10 Nebula Synth Dark/Light theme, pure vector SVG icon library, adaptive launcher icons",
+      "files": [
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/theme/NebulaSynthTheme.kt",
+          "sha256": "eb231f35d2fc7891853bd1e99e5e059ac34964701d16934430b3192e57674776"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/icons/ChatAvenIcons.kt",
+          "sha256": "12e97f27d2672cc40dd46e35bc44b04eba72c6310b6b92b5107e24759e942941"
+        },
+        {
+          "path": "app/src/main/res/values/themes.xml",
+          "sha256": "3fa5d444d61e59c5a6c99bde1f3ad2d4aa927d8abe10e673b8420b7bc662b678"
+        },
+        {
+          "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+          "sha256": "1c832bf194d8eecd439a92bcced0df144c9f566b934b3d7865e983d8ee8dbdeb"
+        },
+        {
+          "path": "app/src/main/res/drawable/ic_launcher_background.xml",
+          "sha256": "b29546985fd618a3f71f9a6048738aff10ae4ff38c980713963355925859285b"
+        },
+        {
+          "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+          "sha256": "d43560f0f3c2d0b5dc50dc359c9318e91c68df88207742d731f1e7d514963d2d"
+        }
+      ]
+    },
+    {
+      "zone_id": "screens_and_sheets",
+      "status": "PASS_LOCKED",
+      "description": "Mandatory 4-slide Onboarding, Pre-Auth Glass Gate, HomeAndChatScreen, DedicatedScreens, 6 Bottom Sheets, ViewModel, MainActivity",
+      "files": [
+        {
+          "path": "app/src/main/java/com/chataven/android/MainActivity.kt",
+          "sha256": "d5edd13c276b456f2a87b2f13d0d64f736789ea890859565c83e5687d79f6f40"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/ChatAvenViewModel.kt",
+          "sha256": "1b5c6bfffc4fffa8f6f4aaa3664172e68042b387320d9c7c5239876ea25ad455"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/screens/OnboardingScreen.kt",
+          "sha256": "89a830272542fa25c26c79e71f14dfb681ab7bc0406c54e342a72b73f22b4e9b"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/screens/HomeAndChatScreen.kt",
+          "sha256": "b127a0e20375d6ba95efe8a6fb9357b8f5b594df3c5381a57abf252234e2e57e"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/screens/DedicatedScreens.kt",
+          "sha256": "ee69bc6623a7e7505a093ad7afd35265cbbb7a9ac82f8d49e2a0a6cd82cc0559"
+        },
+        {
+          "path": "app/src/main/java/com/chataven/android/ui/sheets/ChatAvenSheets.kt",
+          "sha256": "0a3eecba76522c30bbb949e8f49d511a8c0fb460f95ad450708a303eab556785"
+        }
+      ]
+    },
+    {
+      "zone_id": "ci_and_guards",
+      "status": "PASS_LOCKED",
+      "description": "GitHub Actions Debug APK workflow, Locked Manifest Guard, Zero-Emoji verifier, ARM64 libproot bundler",
+      "files": [
+        {
+          "path": ".github/workflows/android-debug.yml",
+          "sha256": "dba9dadfb7b951e88a60bfc9596b13a8203573ed981963fcf20040c2646dd16f"
+        },
+        {
+          "path": ".github/workflows/locked-manifest-guard.yml",
+          "sha256": "476ba855b56f52fe4e393896f44740a0e2dd34724e2d85237873e6fdd06af4dd"
+        },
+        {
+          "path": "scripts/verify_lock_manifest.py",
+          "sha256": "167af7f08f811be44c6c11b810234254aec893eaefdcd8fa914d8ed6fff108e1"
+        },
+        {
+          "path": "scripts/verify_no_emojis.py",
+          "sha256": "2a9b85d0c45e4f0ac4f9ad2586c4ed83b00c2ed6e184ad748a3fb535fb2bc949"
+        },
+        {
+          "path": "scripts/fetch_proot_arm64.sh",
+          "sha256": "686e5b907231372745fb94f9e7fc2b1d83c0754f161c106656a1590ba0108ada"
+        }
+      ]
+    }
+  ]
+}

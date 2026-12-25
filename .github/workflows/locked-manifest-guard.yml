@@ -1,0 +1,22 @@
+name: Locked Manifest Guard
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  verify-locks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Zero-Emoji Compliance
+        run: python3 scripts/verify_no_emojis.py
+
+      - name: Enforce LOCKED_MANIFEST.json
+        env:
+          CHATAVEN_UNLOCK_CONTEXT: "${{ github.event.head_commit.message }} ${{ github.event.pull_request.title }}"
+        run: python3 scripts/verify_lock_manifest.py
