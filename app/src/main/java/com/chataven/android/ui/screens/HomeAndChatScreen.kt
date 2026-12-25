@@ -368,7 +368,7 @@ fun HomeAndChatScreen(
                     ) {
                         Icon(ChatAvenIcons.Folder, contentDescription = null, modifier = Modifier.size(15.dp), tint = MaterialTheme.colorScheme.primary)
                         Text(
-                            text = prefs.activeRepoFullName.ifBlank { "Select Repo" },
+                            text = prefs.activeRepoFullName.orEmpty().ifBlank { "Select Repo" },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.labelMedium

@@ -148,7 +148,7 @@ fun HistoryScreen(
                                         Text("Pinned", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                                     }
                                 }
-                                if (session.repoFullName.isNotBlank()) {
+                                if (!session.repoFullName.isNullOrBlank()) {
                                     Text(session.repoFullName, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
@@ -607,9 +607,9 @@ fun MyProjectsScreen(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (build.conclusion == "success") NebulaColors.Success else MaterialTheme.colorScheme.primary
                             )
-                            Text(build.stepSummary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            if (!build.errorMessage.isNullOrBlank()) {
-                                Text(build.errorMessage, style = MaterialTheme.typography.labelMedium, color = NebulaColors.Danger)
+                            Text(build.currentStep, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (!build.errorLogExcerpt.isNullOrBlank()) {
+                                Text(build.errorLogExcerpt, style = MaterialTheme.typography.labelMedium, color = NebulaColors.Danger)
                             }
                             if (build.artifactId != null) {
                                 Button(

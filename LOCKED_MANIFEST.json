@@ -87,7 +87,7 @@
         },
         {
           "path": "app/src/test/java/com/chataven/android/SecretMaskerTest.kt",
-          "sha256": "c5e3ebad8cc17c5ccb8c252a591e53dd032a99bf487cc45dc3ecf5f2d7c53599"
+          "sha256": "8120b4ae674c06f082f5d0f479afde3489c2495217feaecbb0f75ca52f448a13"
         }
       ]
     },
@@ -191,11 +191,11 @@
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/screens/HomeAndChatScreen.kt",
-          "sha256": "b127a0e20375d6ba95efe8a6fb9357b8f5b594df3c5381a57abf252234e2e57e"
+          "sha256": "1b7edde2e39a000c96a9502c5814ce88c864ee6f96ba1597653330a7aeeb0590"
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/screens/DedicatedScreens.kt",
-          "sha256": "ee69bc6623a7e7505a093ad7afd35265cbbb7a9ac82f8d49e2a0a6cd82cc0559"
+          "sha256": "830186a7282d5be5d73bd7a571ce35ab533addace9f09a4964537f3c4c0f369d"
         },
         {
           "path": "app/src/main/java/com/chataven/android/ui/sheets/ChatAvenSheets.kt",

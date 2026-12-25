@@ -13,7 +13,7 @@ class SecretMaskerTest {
         val raw = "Using token ghp_1234567890abcdefghijklmnopQRSTUVWX99 for clone"
         val masked = SecretMasker.mask(raw)
         assertFalse(masked.contains("ghp_1234567890"))
-        assertTrue(masked.contains("REDACTED"))
+        assertTrue(masked.contains("MASKED"))
     }
 
     @Test
